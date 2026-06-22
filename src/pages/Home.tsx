@@ -3,9 +3,9 @@ import { NavLink } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { ArrowRight, Star, TrendingUp, CheckCircle, Zap, Shield, Sparkles, Code, Play, Users, Palette, DollarSign, Clock, BarChart3, HeartHandshake } from 'lucide-react';
 import { motion, animate } from 'motion/react';
-import { STATS, SERVICES, TESTIMONIALS, BLOGS } from '../data/companyData';
+import { STATS, SERVICES, BLOGS } from '../data/companyData';
 
-// Custom CountUp Component to handle the numeric counter effects elegantly on scroll
+// Custom CountUp Component to handle the numeric counter effects on scroll
 const Counter: React.FC<{ valueStr: string }> = ({ valueStr }) => {
   const numericVal = parseInt(valueStr.replace(/[^0-9]/g, ''), 10) || 0;
   const suffix = valueStr.replace(/[0-9]/g, '');
@@ -43,15 +43,6 @@ const Counter: React.FC<{ valueStr: string }> = ({ valueStr }) => {
 
 export const Home: React.FC = () => {
   const { t, language } = useApp();
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
-
-  // Auto-play the testimonials ticker preview
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
 
   const whyChooseUs = [
     {
@@ -105,16 +96,20 @@ export const Home: React.FC = () => {
   ];
 
   return (
-    <div id="home-page-container" className="space-y-24 md:space-y-36">
+    <div id="home-page-container" className="space-y-24 sm:space-y-36">
       
       {/* SECTION 1: HERO SECTION */}
-      <section id="hero-section" className="relative pt-6 md:pt-16 px-6 overflow-hidden">
+      <section id="hero-section" className="relative pt-12 md:pt-24 pb-8 px-6 overflow-hidden">
         
-        {/* Soft elegant ambient background blobs */}
-        <div className="absolute top-1/4 left-1/4 -translate-y-1/2 -translate-x-1/2 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-blue-500/10 dark:bg-blue-600/5 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 right-1/4 -translate-y-1/2 translate-x-1/2 w-80 sm:w-[480px] h-80 sm:h-[480px] rounded-full bg-cyan-500/10 dark:bg-cyan-500/5 blur-3xl pointer-events-none" />
+        {/* Soft background nodes for modern structural glow */}
+        <div className="absolute top-1/4 left-1/4 -translate-y-1/2 -translate-x-1/2 w-80 sm:w-[500px] h-80 sm:h-[500px] rounded-full bg-blue-550/10 dark:bg-blue-600/5 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 translate-y-1/2 translate-x-1/2 w-96 sm:w-[600px] h-96 sm:h-[600px] rounded-full bg-cyan-550/10 dark:bg-cyan-500/5 blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-6 sm:py-12">
+        {/* Elegant Abstract Grid Shapes */}
+        <div className="absolute top-10 right-12 w-64 h-64 border border-slate-205/40 dark:border-slate-800/60 rounded-full opacity-30 pointer-events-none" />
+        <div className="absolute -bottom-16 left-20 w-80 h-80 rounded-3xl border border-blue-500/10 dark:border-cyan-500/5 rotate-12 opacity-30 pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10 py-4 sm:py-8">
           
           {/* Left Text and CTAs */}
           <div className="lg:col-span-7 space-y-8 text-left">
@@ -123,53 +118,54 @@ export const Home: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:bg-blue-500/10 dark:text-cyan-400 border border-blue-500/10 dark:border-cyan-500/10 text-xs font-bold uppercase tracking-wider"
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-550/5 text-blue-650 dark:bg-cyan-550/10 dark:text-cyan-400 border border-blue-550/10 dark:border-cyan-550/10 text-[11px] font-extrabold uppercase tracking-widest"
             >
-              <Sparkles className="w-3.5 h-3.5 text-blue-500 dark:text-cyan-400" />
+              <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400 animate-pulse" />
               <span>{language === 'en' ? "Addis Ababa's Premier Growth Agency" : 'የአዲስ አበባ ምርጥ የንግድ እደገት ኤጀንሲ'}</span>
             </motion.div>
 
             {/* Core Header */}
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6.5xl tracking-tight text-slate-900 leading-[1.12] dark:text-white">
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.1] dark:text-white">
               {t('heroTitle')}{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 font-black">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-500 font-black">
                 {t('heroTitleHighlight')}
               </span>
             </h1>
 
-            {/* Subtext description with 1.7 line height and ideal width */}
-            <p className="text-sm sm:text-base md:text-lg text-slate-700 dark:text-slate-300 leading-[1.75] max-w-2xl font-medium">
+            {/* Subtext description with elegant letter grid */}
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl font-medium">
               {t('heroSubtitle')}
             </p>
 
-            {/* CTAs */}
+            {/* CTAs with generous alignments */}
             <div className="flex flex-wrap gap-4 pt-2">
               <NavLink
                 id="hero-cta-contact"
                 to="/contact"
-                className="px-8 py-3.5 rounded-full btn-primary-gradient text-xs uppercase tracking-wider font-bold shadow-lg shadow-blue-500/15"
+                className="px-8 py-4 rounded-full btn-primary-gradient text-xs uppercase tracking-wider font-extrabold shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 transition-transform duration-250 flex items-center gap-2"
               >
-                {t('contactUs')}
+                <span>{t('contactUs')}</span>
+                <ArrowRight className="w-4 h-4" />
               </NavLink>
+              
               <NavLink
                 id="hero-cta-works"
                 to="/portfolio"
-                className="px-8 py-3.5 rounded-full border border-slate-300 dark:border-slate-800 hover:border-blue-600 dark:hover:border-brand-cyan bg-white/40 dark:bg-slate-900/30 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200 hover:-translate-y-0.5 font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-white flex items-center gap-2"
+                className="px-8 py-4 rounded-full border border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-750 bg-white/60 dark:bg-slate-900/40 hover:bg-slate-50 dark:hover:bg-slate-850 text-slate-800 dark:text-slate-200 transition-all duration-200 hover:-translate-y-0.5 font-bold text-xs uppercase tracking-wider flex items-center gap-2"
               >
                 <span>{t('watchWorks')}</span>
-                <ArrowRight className="w-4 h-4 text-blue-500 dark:text-cyan-400" />
               </NavLink>
             </div>
 
             {/* Dynamic statistics summary bar */}
-            <div className="pt-8 mt-2 border-t border-slate-200/60 dark:border-slate-800/60 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div className="pt-8 mt-4 border-t border-slate-200/50 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6">
               {STATS.map((st) => (
                 <div key={st.id} className="space-y-1 text-left">
-                  <div className="text-2xl sm:text-3xl font-display font-extrabold text-slate-900 dark:text-brand-cyan tracking-tight">
+                  <div className="text-2xl sm:text-3xl font-display font-black text-blue-600 dark:text-cyan-400 tracking-tight">
                     <Counter valueStr={st.value} />
                   </div>
-                  <div className="text-[10px] sm:text-xs text-slate-705 uppercase tracking-widest font-semibold dark:text-slate-300">
+                  <div className="text-[10px] sm:text-xs text-slate-500 uppercase tracking-widest font-bold dark:text-slate-400">
                     {language === 'en' ? st.label : st.labelAm}
                   </div>
                 </div>
@@ -178,71 +174,59 @@ export const Home: React.FC = () => {
 
           </div>
 
-          {/* Right Professional Interactive Illustration */}
-          <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center">
+          {/* Right Column: High-Quality collage & visual cards */}
+          <div className="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: 'easeOut' }}
               className="relative w-full max-w-sm sm:max-w-md aspect-square"
             >
-              {/* Outer decorative halo ring */}
-              <div className="absolute inset-[-12px] border border-blue-500/5 rounded-[40px] pointer-events-none" />
+              {/* Halos & concentric frames */}
+              <div className="absolute inset-[-15px] border border-slate-200/50 dark:border-slate-800/30 rounded-[44px] pointer-events-none" />
+              <div className="absolute inset-[-30px] border border-blue-500/5 rounded-[56px] pointer-events-none hidden sm:block" />
 
-              {/* Backplate Glow */}
-              <div className="absolute inset-8 rounded-full bg-blue-500/10 filter blur-3xl" />
+              {/* Glowing backplate blur */}
+              <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-blue-600/10 to-cyan-500/10 filter blur-3xl pointer-events-none" />
 
-              {/* Central Illustration Body (Marketing Metrics & Design) */}
-              <div className="absolute inset-0 flex items-center justify-center p-4 bg-white/50 dark:bg-slate-900/40 rounded-[32px] border border-slate-200/50 dark:border-white/5 shadow-xl backdrop-blur-md">
+              {/* Main premium image representation */}
+              <div className="absolute inset-0 p-3 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-[32px] shadow-2xl overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=650&q=80"
-                  alt="Marketing Analytics"
-                  className="w-full h-full object-cover rounded-2xl border border-slate-100 dark:border-slate-800 shadow-lg"
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
+                  alt="Elite Digital Operations"
+                  className="w-full h-full object-cover rounded-2xl filter saturate-[1.1]"
                   referrerPolicy="no-referrer"
                 />
               </div>
 
-              {/* FLOATING CARD 1: ROI metrics indicator */}
+              {/* High-end decorative cards floating around the image */}
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                className="absolute -top-4 -right-4 p-4 rounded-2xl glass-panel shadow-lg flex items-center gap-3"
+                className="absolute -top-6 -right-6 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xl border border-slate-200/50 dark:border-slate-850/85 flex items-center gap-3.5"
               >
-                <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                  <TrendingUp className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-blue-550/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                  <TrendingUp className="w-5 h-5" />
                 </div>
                 <div className="text-left">
-                  <h4 className="text-[9px] font-mono tracking-wider text-slate-700 dark:text-slate-300 uppercase">Growth Rate</h4>
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">+200% ROI</p>
+                  <span className="block text-[9px] font-mono tracking-widest text-slate-500 uppercase">Growth Rate</span>
+                  <span className="block text-xs sm:text-sm font-black text-slate-900 dark:text-white">+240% ROI</span>
                 </div>
               </motion.div>
 
-              {/* FLOATING CARD 2: Interactive Dev Tech Indicator */}
               <motion.div
                 animate={{ y: [0, 8, 0] }}
                 transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -bottom-4 -left-4 p-4 rounded-2xl glass-panel shadow-lg flex items-center gap-3"
+                className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xl border border-slate-200/50 dark:border-slate-850/85 flex items-center gap-3.5"
               >
-                <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                  <Code className="w-4.5 h-4.5" />
+                <div className="w-9 h-9 rounded-xl bg-cyan-550/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                  <Code className="w-5 h-5" />
                 </div>
                 <div className="text-left">
-                  <h4 className="text-[9px] font-mono tracking-wider text-slate-700 dark:text-slate-300 uppercase">React Stack</h4>
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Ultralight UI</p>
+                  <span className="block text-[9px] font-mono tracking-widest text-slate-500 uppercase">Production Tech</span>
+                  <span className="block text-xs sm:text-sm font-black text-slate-900 dark:text-white">Blazing-fast Web</span>
                 </div>
               </motion.div>
-
-              {/* FLOATING SHAPES */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 25, ease: 'linear' }}
-                className="absolute top-1/4 -left-10 w-8 h-8 rounded-full border-4 border-dashed border-cyan-500/20 pointer-events-none"
-              />
-              <motion.div
-                animate={{ y: [-5, 5, -5] }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                className="absolute bottom-1/4 -right-6 w-5 h-5 rounded-lg bg-blue-500/20 rotate-45 pointer-events-none"
-              />
 
             </motion.div>
           </div>
@@ -250,23 +234,25 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 2: ROLLING LOGO CAROUSEL */}
-      <section id="logo-carousel-section" className="py-8 bg-white/40 dark:bg-slate-900/10 border-y border-slate-200/50 dark:border-white/5 select-none">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-4">
-          <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-slate-800 dark:text-slate-300 text-center">
-            {language === 'en' ? 'Empowering Visionary Global and Regional Brands' : 'አገር አቀፍ እና ዓለም አቀፍ ብራንዶችን እናሳድጋለን'}
+      {/* SECTION 2: ROLLING LOGO CAROUSEL / BRAND TICKER */}
+      <section id="logo-carousel-section" className="py-12 bg-white dark:bg-slate-900/10 border-y border-slate-200/50 dark:border-slate-800/40 select-none">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-6">
+          <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-extrabold text-slate-500 dark:text-slate-400 text-center">
+            {language === 'en' ? 'Empowering Visionary Regional & Local Brands' : 'አገር አቀፍ እና ዓለም አቀፍ ብራንዶችን እናሳድጋለን'}
           </p>
-          <div className="w-full overflow-hidden flex relative">
-            <div className="flex gap-12 py-3 animate-infinite-scroll w-max text-slate-700 dark:text-slate-300 font-display font-medium text-[14px] sm:text-base whitespace-nowrap">
+          <div className="w-full overflow-hidden flex relative [mask-image:linear-gradient(to_right,transparent,white_20%,white_80%,transparent)]">
+            <div className="flex gap-16 py-2 animate-infinite-scroll w-max text-slate-700 dark:text-slate-300 font-display font-semibold text-sm sm:text-base whitespace-nowrap">
               {['Awash Coffee', 'Noah Real Estate', 'Skylight Hotel', 'EthioTech Hub', 'Addis Finance', 'Hilton Addis', 'Bole Luxury PLC'].map((logo, idx) => (
-                <span key={idx} className="hover:text-blue-600 dark:hover:text-brand-cyan transition-colors duration-200 shrink-0">
-                  ⚡ {logo}
+                <span key={idx} className="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors duration-250 shrink-0 flex items-center gap-2">
+                  <Zap className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>{logo}</span>
                 </span>
               ))}
               {/* Duplicated for seamless loop */}
               {['Awash Coffee', 'Noah Real Estate', 'Skylight Hotel', 'EthioTech Hub', 'Addis Finance', 'Hilton Addis', 'Bole Luxury PLC'].map((logo, idx) => (
-                <span key={`dup-${idx}`} className="hover:text-blue-600 dark:hover:text-brand-cyan transition-colors duration-200 shrink-0">
-                  ⚡ {logo}
+                <span key={`dup-${idx}`} className="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors duration-250 shrink-0 flex items-center gap-2">
+                  <Zap className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>{logo}</span>
                 </span>
               ))}
             </div>
@@ -275,65 +261,73 @@ export const Home: React.FC = () => {
       </section>
 
       {/* SECTION 3: SERVICES PREVIEW GRID */}
-      <section id="services-preview-section" className="px-6 max-w-7xl mx-auto space-y-12">
+      <section id="services-preview-section" className="px-6 max-w-7xl mx-auto space-y-16">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            Interactive Services
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-550/5 text-blue-600 dark:bg-cyan-550/10 dark:text-cyan-400 text-xs font-bold uppercase tracking-widest">
+            <span>Specializations</span>
           </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+          <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-tight">
             {t('servicesTitle')}
           </h2>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-[1.7] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-350 leading-[1.7] max-w-2xl mx-auto font-medium">
             {t('servicesSubtitle')}
           </p>
         </div>
 
-        {/* Dynamic Service Grid with Refined Cards */}
+        {/* Dynamic Service Grid with Asymmetric Refined Premium Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {SERVICES.slice(0, 3).map((srv) => (
+          {SERVICES.slice(0, 3).map((srv, idx) => (
             <motion.div
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.2 }}
               key={srv.id}
-              className="p-8 rounded-3xl bg-white dark:bg-slate-900/20 border border-slate-200/50 dark:border-white/5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full space-y-6"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              className="p-8 rounded-[28px] bg-white dark:bg-slate-900/30 border border-slate-200/50 dark:border-slate-850/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full space-y-6 text-left group"
             >
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:bg-blue-500/10 dark:text-cyan-400 flex items-center justify-center font-bold text-base shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center font-bold text-lg shadow-sm">
                 ✦
               </div>
-              <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white leading-tight">
-                {language === 'en' ? srv.title : srv.titleAm}
-              </h3>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-[1.7] flex-grow font-medium">
-                {language === 'en' ? srv.description : srv.descriptionAm}
-              </p>
-              <NavLink
-                to="/services"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 dark:hover:text-cyan-300 transition-colors uppercase tracking-wider"
-              >
-                <span>{t('readMore')}</span>
-                <ArrowRight className="w-4.5 h-4.5" />
-              </NavLink>
+              <div className="space-y-3 flex-grow">
+                <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                  {language === 'en' ? srv.title : srv.titleAm}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                  {language === 'en' ? srv.description : srv.descriptionAm}
+                </p>
+              </div>
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800/60">
+                <NavLink
+                  to="/services"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-650 dark:text-cyan-400 hover:text-blue-700 dark:hover:text-cyan-300 transition-colors uppercase tracking-widest cursor-pointer"
+                >
+                  <span>{t('readMore')}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </NavLink>
+              </div>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* SECTION 4: WHY CHOOSE SILTAWI DIGITAL MARKETING */}
+      {/* SECTION 4: WHY CHOOSE SILTAWI */}
       <section id="why-choose-us-section" className="px-6 max-w-7xl mx-auto space-y-16">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-            {language === 'en' ? 'Why Siltawi' : 'ለምን ሲልታዊ'}
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-550/5 text-cyan-600 dark:bg-cyan-550/10 dark:text-cyan-400 rounded-full text-xs font-bold uppercase tracking-widest">
+            <span>{language === 'en' ? 'Why Siltawi' : 'ለምን ሲልታዊ'}</span>
           </div>
-          <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-slate-900 dark:text-white">
+          <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-tight">
             {language === 'en' ? 'Why Choose Siltawi Digital Marketing' : 'ለምን ሲልታዊ ዲጂታል ማርኬቲንግን ይመርጣሉ?'}
           </h2>
-          <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-[1.7] max-w-2xl mx-auto font-medium">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-305 leading-relaxed max-w-2xl mx-auto font-medium">
             {language === 'en'
               ? "We combine creativity, technology, and data-driven strategies to help businesses build a strong digital presence and achieve measurable growth. Our team is committed to delivering high-quality digital solutions tailored to each client's needs."
               : 'የንግድ ድርጅቶች ጠንካራ ዲጂታል መገኘት እንዲኖራቸው እና ሊለካ የሚችል እድገት እንዲያስመዘግቡ እኛ ፈጠራን፣ ቴክኖሎጂን እና መረጃን መሠረት ያደረጉ ስልቶችን እናጣምራለን። ቡድናችን ለእያንዳንዱ ደንበኛ ፍላጎት የተበጁ ከፍተኛ ጥራት ያላቸውን ዲጂታል መፍትሄዎች ለማቅረብ ቁርጠኛ ነው።'}
           </p>
         </div>
 
+        {/* Polished Grid with generous padding */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-2">
           {whyChooseUs.map((item, idx) => {
             const IconComponent = item.icon;
@@ -342,19 +336,19 @@ export const Home: React.FC = () => {
                 key={item.id}
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                whileHover={{ y: -6, scale: 1.01 }}
-                className="p-8 rounded-[28px] bg-white dark:bg-slate-900/30 border border-slate-200/50 dark:border-white/5 shadow-sm hover:shadow-xl hover:border-blue-500/20 dark:hover:border-cyan-500/20 transition-all duration-300 flex flex-col space-y-5"
+                whileHover={{ y: -6 }}
+                className="p-8 rounded-[28px] bg-white dark:bg-slate-900/30 border border-slate-200/50 dark:border-slate-850/60 shadow-sm hover:shadow-xl hover:border-blue-500/10 dark:hover:border-cyan-500/10 transition-all duration-300 flex flex-col space-y-5 text-left"
               >
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shadow-inner shrink-0">
-                  <IconComponent className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/10 to-cyan-500/10 text-blue-650 dark:text-cyan-400 flex items-center justify-center shadow-inner shrink-0">
+                  <IconComponent className="w-5.5 h-5.5" />
                 </div>
-                <div className="space-y-2">
-                  <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight">
+                <div className="space-y-2.5">
+                  <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-[1.65] font-medium">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-350 leading-[1.65] font-medium">
                     {item.desc}
                   </p>
                 </div>
@@ -364,81 +358,24 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 4B: COMPANY STATISTICS */}
-      <section id="statistics-highlights-section" className="px-6 max-w-7xl mx-auto">
-        <div className="relative rounded-[40px] px-8 py-16 md:py-20 overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100/50 dark:from-slate-900/40 dark:to-slate-900/10 border border-slate-200/50 dark:border-white/5">
-          <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-blue-500/5 dark:bg-cyan-500/5 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-indigo-500/5 dark:bg-blue-600/5 blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 max-w-5xl mx-auto text-center space-y-12">
-            <div className="space-y-2">
-              <span className="text-[10px] font-mono tracking-widest text-blue-600 dark:text-cyan-400 font-extrabold uppercase">
-                {language === 'en' ? 'Performance Metrics' : 'የአፈጻጸም መለኪያዎች'}
-              </span>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
-                {language === 'en' ? 'Siltawi in Numbers' : 'ሲልታዊ በቁጥር'}
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 divide-y border-slate-200 dark:divide-slate-800/60 divide-y-0 md:divide-x md:divide-y-0">
-              <div className="space-y-2 p-4">
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-blue-600 dark:text-cyan-400 tracking-tight">
-                  <Counter valueStr="100+" />
-                </div>
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {language === 'en' ? 'Projects Completed' : 'የተጠናቀቁ ፕሮጀክቶች'}
-                </p>
-              </div>
-              
-              <div className="space-y-2 p-4">
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-blue-600 dark:text-cyan-400 tracking-tight">
-                  <Counter valueStr="50+" />
-                </div>
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {language === 'en' ? 'Active Clients' : 'ንቁ ደንበኞች'}
-                </p>
-              </div>
-
-              <div className="space-y-2 p-4">
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-blue-600 dark:text-cyan-400 tracking-tight">
-                  <Counter valueStr="15" />
-                </div>
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {language === 'en' ? 'Team Members' : 'የቡድን አባላት'}
-                </p>
-              </div>
-
-              <div className="space-y-2 p-4">
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-display font-black text-blue-600 dark:text-cyan-400 tracking-tight">
-                  <Counter valueStr="95%" />
-                </div>
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  {language === 'en' ? 'Client Satisfaction' : 'የደንበኞች እርካታ'}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4C: CALL TO ACTION SECTION */}
+      {/* SECTION 5: CALL TO ACTION SECTION */}
       <section id="cta-growth-section" className="px-6 max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative rounded-[40px] px-8 py-16 md:py-24 overflow-hidden bg-slate-900 border border-slate-800 text-center"
+          transition={{ duration: 0.6 }}
+          className="relative rounded-[40px] px-8 py-16 md:py-24 overflow-hidden bg-slate-955 dark:bg-slate-950 border border-slate-200/50 dark:border-slate-850/80 text-center"
         >
-          {/* Neon cosmic background details */}
-          <div className="absolute top-0 right-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-1/4 translate-y-1/2 w-96 h-96 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" />
+          {/* Ambient Cosmic glows */}
+          <div className="absolute top-0 right-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-blue-600/15 blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-1/4 translate-y-1/2 w-96 h-96 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight">
+            <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900 dark:text-white leading-tight">
               {language === 'en' ? 'Ready to Grow Your Business?' : 'ንግድዎን ለማሳደግ ዝግጁ ነዎት?'}
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-slate-300 leading-[1.75] max-w-2xl mx-auto font-medium">
+            <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium">
               {language === 'en'
                 ? "Partner with Siltawi Digital Marketing to build your online presence, increase customer engagement, and achieve sustainable business growth through innovative digital solutions."
                 : 'የእርስዎን የዲጂታል ገጽታ ለመገንባት፣ የደንበኞችዎን ተሳትፎ ለመጨመር እና በአዳዲስ የዲጂታል መፍትሄዎች አማካኝነት ዘላቂ የንግድ እድገትን ለማስመዝገብ ከሲልታዊ ዲጂታል ማርኬቲንግ ጋር አብረው ይስሩ።'}
@@ -447,14 +384,14 @@ export const Home: React.FC = () => {
               <NavLink
                 id="cta-contact-button"
                 to="/contact"
-                className="px-8 py-4 rounded-full btn-primary-gradient text-xs uppercase tracking-wider font-bold shadow-lg shadow-blue-500/25 text-white"
+                className="px-8 py-4 rounded-full btn-primary-gradient text-xs uppercase tracking-wider font-extrabold shadow-lg shadow-blue-500/25 text-white cursor-pointer"
               >
                 {language === 'en' ? 'Contact Us' : 'ያግኙን'}
               </NavLink>
               <NavLink
                 id="cta-services-button"
                 to="/services"
-                className="px-8 py-4 rounded-full border border-slate-700 bg-slate-800/40 hover:bg-slate-800 hover:border-cyan-400 text-white transition-all duration-200 font-bold text-xs uppercase tracking-wider flex items-center gap-2"
+                className="px-8 py-4 rounded-full border border-slate-205 bg-slate-100/60 dark:border-slate-800 dark:bg-slate-900/40 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-900 dark:text-white transition-all duration-200 font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
               >
                 <span>{language === 'en' ? 'Explore Our Services' : 'አገልግሎቶቻችንን ይመልከቱ'}</span>
                 <ArrowRight className="w-4 h-4 text-cyan-400" />
@@ -464,16 +401,16 @@ export const Home: React.FC = () => {
         </motion.div>
       </section>
 
-      {/* SECTION 5: ACCELERATED BLOG HIGHLIGHTS */}
-      <section id="blog-preview-section" className="px-6 max-w-7xl mx-auto space-y-16">
+      {/* SECTION 6: BLOG PREVIEWS */}
+      <section id="blog-preview-section" className="px-6 max-w-7xl mx-auto space-y-16 pb-12">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1 px-3 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold uppercase tracking-wider">
-            Blog & Spotlights
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-550/5 text-blue-600 dark:bg-blue-550/10 dark:text-cyan-400 rounded-full text-xs font-bold uppercase tracking-widest">
+            <span>Insights</span>
           </div>
-          <h2 className="font-display font-semibold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+          <h2 className="font-display font-black text-3xl sm:text-4xl text-slate-900 dark:text-white">
             {t('blogTitle')}
           </h2>
-          <p className="text-sm sm:text-base text-slate-705 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-350 max-w-2xl mx-auto leading-relaxed font-medium">
             {t('blogSubtitle')}
           </p>
         </div>
@@ -482,7 +419,7 @@ export const Home: React.FC = () => {
           {BLOGS.map((blog) => (
             <div
               key={blog.id}
-              className="group flex flex-col sm:flex-row gap-6 p-6 rounded-[28px] bg-white dark:bg-slate-900/20 border border-slate-200/50 dark:border-white/5 overflow-hidden hover:shadow-xl hover:border-slate-300/60 transition-all duration-300"
+              className="group flex flex-col sm:flex-row gap-6 p-6 rounded-[28px] bg-white dark:bg-slate-900/30 border border-slate-200/50 dark:border-slate-850/80 overflow-hidden hover:shadow-xl hover:border-blue-500/10 dark:hover:border-cyan-550/10 transition-all duration-300 text-left"
             >
               <div className="w-full sm:w-1/3 aspect-video sm:aspect-square rounded-2xl overflow-hidden shrink-0 select-none">
                 <img
@@ -492,19 +429,19 @@ export const Home: React.FC = () => {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="flex flex-col justify-between space-y-4">
-                <div className="space-y-2 text-left">
-                  <span className="text-[10px] font-mono tracking-widest text-slate-700 dark:text-cyan-400 font-bold uppercase">
+              <div className="flex flex-col justify-between space-y-4 flex-grow">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-mono tracking-widest text-[#4f46e5] dark:text-cyan-400 font-bold uppercase">
                     {blog.category}
                   </span>
-                  <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug group-hover:text-blue-650 dark:group-hover:text-cyan-400 transition-colors">
                     {language === 'en' ? blog.title : blog.titleAm}
                   </h3>
-                  <p className="text-slate-700 dark:text-slate-300 text-xs leading-[1.6] line-clamp-3 font-medium">
+                  <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed line-clamp-2 sm:line-clamp-3 font-medium">
                     {language === 'en' ? blog.excerpt : blog.excerptAm}
                   </p>
                 </div>
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono pt-2 border-t border-slate-100/60 dark:border-slate-800/60">
+                <div className="flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 font-mono pt-3 border-t border-slate-100 dark:border-slate-800/60">
                   <span>{blog.date}</span>
                   <span>{blog.readTime}</span>
                 </div>

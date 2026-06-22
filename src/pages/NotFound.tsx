@@ -8,7 +8,7 @@ export const NotFound: React.FC = () => {
   const { t } = useApp();
 
   return (
-    <div id="not-found-page-container" className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center space-y-6 max-w-lg mx-auto select-none">
+    <div id="not-found-page-container" className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-8 max-w-lg mx-auto select-none">
       
       <motion.div
         animate={{ rotate: [0, -10, 10, -10, 0] }}
@@ -18,26 +18,26 @@ export const NotFound: React.FC = () => {
         <ShieldAlert className="w-10 h-10" />
       </motion.div>
 
-      <div className="space-y-2">
-        <h1 className="font-display font-black text-3xl sm:text-5xl text-slate-900 dark:text-white leading-none">
+      <div className="space-y-3.5">
+        <h1 className="font-display font-black text-6xl sm:text-7xl text-slate-900 dark:text-white leading-none tracking-tight">
           404
         </h1>
-        <h3 className="font-display font-bold text-lg sm:text-xl text-slate-800 dark:text-slate-200">
+        <h3 className="font-display font-black text-xl sm:text-2xl text-slate-800 dark:text-slate-100">
           {t('error404Title')}
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+        <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
           {t('error404Sub')}
         </p>
       </div>
 
-      <div className="pt-4">
+      <div className="pt-2">
         <NavLink
           id="not-found-back-home-link"
           to="/"
-          className="px-6 py-3 rounded-xl bg-brand-cyan hover:bg-brand-teal text-slate-950 hover:text-white font-bold text-xs tracking-wider uppercase transition-colors shadow-md shadow-brand-cyan/10 flex items-center gap-2 cursor-pointer"
+          className="px-8 py-3.5 rounded-full btn-primary-gradient text-white font-extrabold text-xs tracking-widest uppercase transition-all shadow-lg shadow-blue-500/10 flex items-center gap-2 cursor-pointer hover:-translate-y-0.5"
         >
           <ArrowLeft className="w-4 h-4" />
-          {t('backToHome')}
+          <span>{t('backToHome')}</span>
         </NavLink>
       </div>
 
