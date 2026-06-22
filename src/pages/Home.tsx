@@ -174,7 +174,7 @@ export const Home: React.FC = () => {
 
           </div>
 
-          {/* Right Column: High-Quality collage & visual cards */}
+          {/* Right Column: High-Quality image presentation without background circles and floating tags */}
           <div className="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -182,13 +182,6 @@ export const Home: React.FC = () => {
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="relative w-full max-w-sm sm:max-w-md aspect-square"
             >
-              {/* Halos & concentric frames */}
-              <div className="absolute inset-[-15px] border border-slate-200/50 dark:border-slate-800/30 rounded-[44px] pointer-events-none" />
-              <div className="absolute inset-[-30px] border border-blue-500/5 rounded-[56px] pointer-events-none hidden sm:block" />
-
-              {/* Glowing backplate blur */}
-              <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-blue-600/10 to-cyan-500/10 filter blur-3xl pointer-events-none" />
-
               {/* Main premium image representation */}
               <div className="absolute inset-0 p-3 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-[32px] shadow-2xl overflow-hidden">
                 <img
@@ -198,35 +191,6 @@ export const Home: React.FC = () => {
                   referrerPolicy="no-referrer"
                 />
               </div>
-
-              {/* High-end decorative cards floating around the image */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-                className="absolute -top-6 -right-6 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xl border border-slate-200/50 dark:border-slate-850/85 flex items-center gap-3.5"
-              >
-                <div className="w-9 h-9 rounded-xl bg-blue-550/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
-                  <TrendingUp className="w-5 h-5" />
-                </div>
-                <div className="text-left">
-                  <span className="block text-[9px] font-mono tracking-widest text-slate-500 uppercase">Growth Rate</span>
-                  <span className="block text-xs sm:text-sm font-black text-slate-900 dark:text-white">+240% ROI</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -bottom-6 -left-6 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xl border border-slate-200/50 dark:border-slate-850/85 flex items-center gap-3.5"
-              >
-                <div className="w-9 h-9 rounded-xl bg-cyan-550/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
-                  <Code className="w-5 h-5" />
-                </div>
-                <div className="text-left">
-                  <span className="block text-[9px] font-mono tracking-widest text-slate-500 uppercase">Production Tech</span>
-                  <span className="block text-xs sm:text-sm font-black text-slate-900 dark:text-white">Blazing-fast Web</span>
-                </div>
-              </motion.div>
 
             </motion.div>
           </div>
